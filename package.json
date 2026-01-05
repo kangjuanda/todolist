@@ -1,0 +1,55 @@
+{
+  "name": "electron-todo-list",
+  "version": "1.0.0",
+  "description": "A simple to-do list built with Electron and Bootstrap.",
+  "homepage": "./", 
+  
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "Electron",
+    "To-Do",
+    "List"
+  ],
+  "author": "Muhamad Juanda",
+  "license": "ISC",
+  
+  "build": {
+    "appId": "com.juanda.todolist", 
+    "productName": "ElectronToDoApp",
+    "files": [
+      "main.js",
+      "index.html",
+      "renderer.js",
+      "style.css",
+      "package.json",
+      "assets/**/*" 
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico" 
+    },
+    "linux": {
+      "target": "AppImage" 
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    }
+  },
+  
+  "dependencies": {
+
+  },
+  "devDependencies": {
+    "electron": "^29.1.4",
+    "electron-builder": "^24.13.3" 
+  }
+}

@@ -1,0 +1,67 @@
+
+/* CSS kustom untuk memberi sedikit jarak */
+body { padding: 0px; }
+.card { margin-bottom: 15px; }
+
+/* Asumsikan 'sidebar-form' adalah kelas atau ID dari div kolom inputan */
+.sidebar-form {
+    height: 100vh; /* Agar kolom mengisi seluruh tinggi layar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Menengahkan konten (input) secara vertikal */
+    padding: 3rem 1.5rem; /* Menambah padding atas dan bawah agar lebih seimbang dengan 'body' */
+}
+
+.sidebar-input {
+    /* Menambahkan garis pembatas vertikal di sisi kanan */
+    border-right: 1px solid #ccc; /* Warna abu-abu terang */
+}
+/* Anda dapat mendefinisikan warna kustom jika Anda tidak ingin menggunakan warna Bootstrap */
+.border-custom-1 {
+    border-color: #ff5733 !important; /* Warna kustom oranye-merah */
+}
+.bg-custom-1 {
+    background-color: #ff5733 !important;
+}
+
+/* Ganti array activeBorderColors di renderer.js menjadi: 
+   ['border-custom-1', 'border-primary', 'border-info'] dan seterusnya. */
+
+   /* ======================================================= */
+/* CSS UNTUK MASONRY/GRID BERDASARKAN GAMBAR ANDA */
+/* ======================================================= */
+
+#todo-list {
+    /* Mengubah container daftar tugas menjadi layout multi-kolom */
+    column-count: 3; /* Tentukan 3 kolom seperti pada gambar */
+    column-gap: 1.5rem; /* Jarak antara kolom */
+    padding: 0 1.5rem; /* Pastikan tidak ada padding berlebihan */
+}
+
+/* Memastikan setiap kartu tidak terpotong saat dipindahkan antar kolom */
+.card { 
+    /* Properti krusial untuk mencegah pemotongan di antara kolom */
+    break-inside: avoid;
+    /* Kartu harus memiliki lebar 100% dari kolom tempat ia berada */
+    width: 100%; 
+    /* Margin bawah sudah diurus oleh kelas mb-3 di JS, tapi ini opsional untuk jaga-jaga */
+    /* margin-bottom: 1.5rem; */ 
+}
+
+/* Responsif: Mengurangi kolom pada layar kecil */
+@media (max-width: 992px) {
+    #todo-list {
+        column-count: 2; /* Hanya 2 kolom pada tablet */
+    }
+}
+
+@media (max-width: 576px) {
+    #todo-list {
+        column-count: 1; /* Hanya 1 kolom pada ponsel */
+        padding: 0 0.5rem; /* Kurangi padding pada layar kecil */
+    }
+    .sidebar-input {
+        border-right: none; /* Hapus border kanan pada layar kecil */
+        border-bottom: 1px solid #ccc; /* Tambah border bawah sebagai gantinya */
+    }
+}
